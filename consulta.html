@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPA | Consulta Institucional</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="body-consulta-minimal">
+
+    <nav class="nav-minimal">
+        <a href="index.html" class="logo-minimal">UPA<span>.</span></a>
+        <div class="nav-links-minimal">
+            <a href="consulta.html" class="active">Consultar Horas</a>
+            <a href="registrar.html">Registrar</a>
+            <a href="talleres.html">Talleres</a>
+            <a href="login.html" class="btn-cuenta-minimal">Mi Cuenta</a>
+        </div>
+    </nav>
+
+    <main class="main-consulta">
+        <div class="card-corporativa">
+            <div class="card-aside">
+                <i class="ph-bold ph-file-search"></i>
+                <h3>Seguimiento Académico</h3>
+                <p>Módulo oficial de validación de horas extracurriculares para el periodo 2026.</p>
+            </div>
+            
+            <div class="card-form-container">
+                <header class="form-header-minimal">
+                    <h2>Consultar Horas Acumuladas</h2>
+                    <p></p>
+                </header>
+
+                <form class="form-minimal" id="formConsulta">
+                    <div class="input-minimal-group">
+                        <label for="matricula">Matrícula del Estudiante</label>
+                        <input type="text" id="matricula-input" placeholder="Ej: 122030xxx" required>
+                    </div>
+
+                    <div id="resultado-consulta" style="display: none; margin-top: 20px; padding: 15px; border-radius: 8px; background: var(--upa-silver);">
+                        <h4 id="nombre-alumno" style="color: var(--upa-navy); margin-bottom: 5px;"></h4>
+                        <p id="horas-texto" style="font-size: 1.1rem; font-weight: 700; color: var(--upa-blue);"></p>
+                        <p id="estatus-constancia" style="font-size: 0.85rem; margin-top: 5px;"></p>
+                    </div>
+
+                    <div class="form-footer-minimal">
+                        <button type="submit" class="btn-exec btn-blue">Verificar Estatus</button>
+                        <button type="button" class="btn-exec btn-outline" onclick="location.href='index.html'">Inicio</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+document.getElementById("formConsulta").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let matricula = document.getElementById("matricula-input").value;
+
+    fetch("consulta.php?matricula=" + matricula)
+    .then(res => res.json())
+    .then(data => {
+        let resultado = document.getElementById("resultado-consulta");
+
+        if(data.error){
+            alert("No encontrado");
+        } else {
+            resultado.style.display = "block";
+            document.getElementById("nombre-alumno").innerText = data.nombre;
+            document.getElementById("horas-texto").innerText = data.horas + " horas acumuladas";
+        }
+    });
+});
+</script>
+</body>
+</html>
